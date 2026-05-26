@@ -1,0 +1,14 @@
+SNS Topic Configuration
+=======================
+Topic Name: CloudWatchAlerts
+Topic ARN: arn:aws:sns:us-east-1:845587649055:CloudWatchAlerts
+Region: us-east-1
+Protocol: email
+Status: Confirmed
+
+Subscriptions:
+- Protocol: email
+- Status: Confirmed (clicked confirmation link in email)
+
+Tags:
+- Environment: Production

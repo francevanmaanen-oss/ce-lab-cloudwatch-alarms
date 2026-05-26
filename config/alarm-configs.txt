@@ -1,0 +1,62 @@
+CloudWatch Alarm Configurations
+================================
+
+1. HighCPUUtilization
+   Metric: CPUUtilization
+   Namespace: AWS/EC2
+   Statistic: Average
+   Period: 300s (5 minutes)
+   Threshold: > 80%
+   Evaluation Periods: 2 of 2
+   Missing Data: notBreaching
+   Actions: SNS CloudWatchAlerts (ALARM + OK)
+
+2. CPU-Warning
+   Metric: CPUUtilization
+   Namespace: AWS/EC2
+   Statistic: Average
+   Period: 300s
+   Threshold: > 70%
+   Evaluation Periods: 2 of 2
+   Actions: SNS CloudWatchAlerts (ALARM)
+
+3. CPU-Critical
+   Metric: CPUUtilization
+   Namespace: AWS/EC2
+   Statistic: Average
+   Period: 300s
+   Threshold: > 90%
+   Evaluation Periods: 1 of 1
+   Actions: SNS CloudWatchAlerts (ALARM)
+
+4. HighMemoryUtilization
+   Metric: MemoryUtilization
+   Namespace: CWAgent
+   Statistic: Average
+   Period: 300s
+   Threshold: > 85%
+   Evaluation Periods: 2 of 2
+   Actions: SNS CloudWatchAlerts (ALARM)
+   Note: Requires CloudWatch Agent memory collection
+
+5. LowDiskSpace
+   Metric: disk_used_percent
+   Namespace: CWAgent
+   Statistic: Average
+   Period: 300s
+   Threshold: > 80%
+   Evaluation Periods: 1 of 1
+   Dimensions: path=/
+   Actions: SNS CloudWatchAlerts (ALARM)
+   Note: Requires CloudWatch Agent disk collection
+
+6. HighErrorRate
+   Metric: ErrorCount
+   Namespace: Application
+   Statistic: Sum
+   Period: 300s
+   Threshold: > 10
+   Evaluation Periods: 1 of 1
+   Source: CloudWatch Logs metric filter on /aws/application/api
+   Filter Pattern: { $.level = "error" }
+   Actions: SNS CloudWatchAlerts (ALARM)
